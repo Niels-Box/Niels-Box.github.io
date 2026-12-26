@@ -1,0 +1,421 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Curriculum Vitae</title>
+  <link rel="stylesheet" href="style.css">
+  <style>
+    /* Directe overrides zodat de opmaak altijd werkt, ongeacht welke style.css geladen wordt */
+    .header-info h1,
+    #name {
+      text-transform: none !important;
+    }
+
+    /* Persoonlijke details: 2 rijen van 3 kolommen */
+    .contact {
+      display: grid !important;
+      grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
+      gap: 4px 15px !important;
+      margin-top: 3px;
+    }
+
+    .contact-item {
+      display: flex !important;
+      flex-direction: column !important;
+      border-bottom: 1px solid #d1d5db !important;
+      padding-bottom: 5px !important;
+      min-width: 0;
+    }
+
+    .contact-label {
+      display: block !important;
+      font-weight: 700 !important;
+      font-size: 12px !important;
+      color: #1a202c !important;
+      margin-bottom: 3px !important;
+      text-transform: none !important;
+    }
+
+    .contact-value {
+      display: block !important;
+      font-size: 12px !important;
+      color: #374151 !important;
+      text-decoration: none !important;
+      overflow-wrap: anywhere;
+      word-break: break-word;
+    }
+
+    a.contact-value:hover {
+      text-decoration: underline !important;
+    }
+
+    /* Certificaten als doorlopende tekst */
+    #certificates p {
+      font-size: 12px !important;
+      color: #333333 !important;
+      margin-bottom: 3px !important;
+      line-height: 1.3 !important;
+    }
+
+    /* Software & Interesses grid met streep eronder */
+    .skills {
+      display: grid !important;
+      grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
+      gap: 6px 10px !important;
+    }
+
+    .skills > div {
+      border-bottom: 1px solid #d1d5db !important;
+      padding-bottom: 5px !important;
+    }
+
+    /* Talen: 2 rijen en 2 kolommen met dezelfde streep eronder als bij Software */
+    #languages {
+      display: grid !important;
+      grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+      gap: 6px 10px !important;
+    }
+
+    #languages > p,
+    #languages > div {
+      margin: 0 !important;
+      border-bottom: 1px solid #d1d5db !important;
+      padding-bottom: 5px !important;
+      font-size: 12px;
+    }
+
+    @media (max-width: 650px) {
+      .contact,
+      .skills,
+      #languages {
+        grid-template-columns: 1fr !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <main class="cv" id="cv">
+    <header class="header">
+      <div class="header-info">
+        <h1 id="name"></h1>
+        <div class="subtitle" id="title"></div>
+        <div class="contact" id="contact"></div>
+      </div>
+      <img class="photo" id="photo" alt="Profielfoto">
+    </header>
+
+    <section class="section" id="profile-section">
+      <h2 class="section-title" id="heading-profile">Profiel</h2>
+      <p class="profile" id="profile"></p>
+    </section>
+
+    <section class="section" id="experience-section">
+      <h2 class="section-title" id="heading-experience">Werkervaring</h2>
+      <div id="experience"></div>
+    </section>
+
+    <section class="section" id="certificates-section">
+      <h2 class="section-title" id="heading-certificates">Certificaten</h2>
+      <div id="certificates"></div>
+    </section>
+
+    <section class="section" id="education-section">
+      <h2 class="section-title" id="heading-education">Opleiding</h2>
+      <div id="education"></div>
+    </section>
+
+    <div class="skills-row">
+      <section class="section" id="software-section">
+        <h2 class="section-title" id="heading-software">Software</h2>
+        <div class="skills" id="software"></div>
+      </section>
+
+      <section class="section" id="languages-section">
+        <h2 class="section-title" id="heading-languages">Talen</h2>
+        <div id="languages"></div>
+      </section>
+    </div>
+
+    <section class="section" id="interests-section">
+      <h2 class="section-title" id="heading-interests">Interesses</h2>
+      <div class="skills" id="interests"></div>
+    </section>
+  </main>
+
+  <script>
+    // =========================================================================
+    // CONFIGURATIE: Pas hieronder alleen de bestandsnaam aan naar:
+    // "./cv-data.json" (Nederlands) of "./cv-data-english.json" (Engels)
+    // =========================================================================
+    const DATA_FILE = "./cv-data-english.json";
+
+    // Optioneel: je kunt ook ?lang=en in de URL gebruiken (bijv. index.html?lang=en)
+    const urlLang = new URLSearchParams(window.location.search).get("lang");
+    const activeFile =
+      urlLang === "en"
+        ? "./cv-data-english.json"
+        : urlLang === "nl"
+          ? "./cv-data.json"
+          : DATA_FILE;
+    const isEnglish = /english|-en\.json/i.test(activeFile);
+
+    const LABELS = isEnglish
+      ? {
+          lang: "en",
+          photoAlt: "Profile photo",
+          profile: "Profile",
+          experience: "Work Experience",
+          certificates: "Certificates",
+          education: "Education",
+          software: "Software",
+          languages: "Languages",
+          interests: "Interests",
+          phone: "Phone",
+          email: "Email",
+          birthdate: "Date of Birth",
+          address: "Address",
+          linkedin: "LinkedIn",
+          nationality: "Nationality",
+          driversLicense: "Driver's License",
+          thesis: "Thesis",
+          loadError: `Could not load CV data (${activeFile}). Start the local web server as described in README.txt and ensure the JSON file is in the same folder.`
+        }
+      : {
+          lang: "nl",
+          photoAlt: "Profielfoto",
+          profile: "Profiel",
+          experience: "Werkervaring",
+          certificates: "Certificaten",
+          education: "Opleiding",
+          software: "Software",
+          languages: "Talen",
+          interests: "Interesses",
+          phone: "Telefoon",
+          email: "E-mail",
+          birthdate: "Geboortedatum",
+          address: "Adres",
+          linkedin: "LinkedIn",
+          nationality: "Nationaliteit",
+          driversLicense: "Rijbewijs",
+          thesis: "Thesis",
+          loadError: `De CV-gegevens (${activeFile}) konden niet worden geladen. Start de lokale webserver zoals beschreven in README.txt en controleer of het JSON-bestand in dezelfde map staat.`
+        };
+
+    const setText = (id, value) => {
+      const el = document.getElementById(id);
+      if (el) el.textContent = value || "";
+    };
+
+    function applyTemplateLanguage() {
+      document.documentElement.lang = LABELS.lang;
+      document.getElementById("photo").alt = LABELS.photoAlt;
+      setText("heading-profile", LABELS.profile);
+      setText("heading-experience", LABELS.experience);
+      setText("heading-certificates", LABELS.certificates);
+      setText("heading-education", LABELS.education);
+      setText("heading-software", LABELS.software);
+      setText("heading-languages", LABELS.languages);
+      setText("heading-interests", LABELS.interests);
+    }
+
+    function formatName(name) {
+      if (!name) return "";
+      if (name === name.toUpperCase()) {
+        return name
+          .toLowerCase()
+          .replace(/(?:^|\s|-)\S/g, char => char.toUpperCase());
+      }
+      return name;
+    }
+
+    function addContact(container, label, value, href = null) {
+      if (!value) return;
+      const wrapper = document.createElement("div");
+      wrapper.className = "contact-item";
+
+      const title = document.createElement("strong");
+      title.className = "contact-label";
+      title.textContent = label;
+
+      const item = document.createElement(href ? "a" : "span");
+      item.className = "contact-value";
+      item.textContent = value;
+      if (href) {
+        item.href = href;
+        if (href.startsWith("http")) {
+          item.target = "_blank";
+          item.rel = "noopener noreferrer";
+        }
+      }
+
+      wrapper.append(title, item);
+      container.appendChild(wrapper);
+    }
+
+    function addList(parent, items) {
+      (items || []).forEach(text => {
+        const li = document.createElement("li");
+        li.textContent = text;
+        parent.appendChild(li);
+      });
+    }
+
+    function renderExperience(items) {
+      const container = document.getElementById("experience");
+      (items || []).forEach(job => {
+        const item = document.createElement("div");
+        item.className = "item";
+
+        const date = document.createElement("div");
+        date.className = "item-date";
+        date.textContent = job.period || "";
+
+        const content = document.createElement("div");
+        content.className = "item-content";
+
+        const heading = document.createElement("h3");
+        heading.textContent = job.position || "";
+
+        const company = document.createElement("div");
+        company.className = "company";
+        company.textContent = [job.company, job.location].filter(Boolean).join(" | ");
+
+        content.append(heading, company);
+
+        if (job.description && job.description.length) {
+          const list = document.createElement("ul");
+          addList(list, job.description);
+          content.appendChild(list);
+        }
+
+        item.append(date, content);
+        container.appendChild(item);
+      });
+    }
+
+    function renderEducation(items) {
+      const container = document.getElementById("education");
+      (items || []).forEach(entry => {
+        const item = document.createElement("div");
+        item.className = "education-item";
+
+        const date = document.createElement("div");
+        date.className = "item-date";
+        date.textContent = entry.period || "";
+
+        const content = document.createElement("div");
+        content.className = "item-content";
+
+        const heading = document.createElement("h3");
+        heading.textContent = entry.degree || "";
+
+        const detail = document.createElement("div");
+        detail.className = "company";
+        detail.textContent = [entry.institution, entry.details].filter(Boolean).join(" | ");
+
+        content.append(heading, detail);
+
+        if (entry.description) {
+          const descP = document.createElement("p");
+          descP.style.marginTop = "3px";
+          descP.textContent = entry.description;
+          content.appendChild(descP);
+        }
+
+        if (entry.Thesis || entry.thesis) {
+          const thesisP = document.createElement("p");
+          thesisP.style.marginTop = "3px";
+          thesisP.innerHTML = `<strong>${LABELS.thesis}:</strong> ${entry.Thesis || entry.thesis}`;
+          content.appendChild(thesisP);
+        }
+
+        item.append(date, content);
+        container.appendChild(item);
+      });
+    }
+
+    function renderSimpleItems(id, items) {
+      const container = document.getElementById(id);
+      (items || []).forEach(value => {
+        const p = document.createElement("p");
+        p.textContent = value;
+        container.appendChild(p);
+      });
+    }
+
+    function renderGridItems(id, items) {
+      const container = document.getElementById(id);
+      (items || []).forEach(value => {
+        const div = document.createElement("div");
+        div.textContent = value;
+        container.appendChild(div);
+      });
+    }
+
+    async function loadCV() {
+      applyTemplateLanguage();
+
+      try {
+        const response = await fetch(activeFile);
+        if (!response.ok) throw new Error(`${activeFile} not found.`);
+
+        const data = await response.json();
+        const personal = data.personal || {};
+
+        setText("name", formatName(personal.name));
+        setText("title", personal.title);
+        setText("profile", data.profile);
+
+        const contact = document.getElementById("contact");
+        addContact(contact, LABELS.phone, personal.phone, personal.phone ? `tel:${personal.phone.replace(/\s+/g, "")}` : null);
+        addContact(contact, LABELS.email, personal.email, personal.email ? `mailto:${personal.email}` : null);
+        addContact(contact, LABELS.birthdate, personal.birthdate);
+        addContact(contact, LABELS.address, personal.address || personal.location);
+        addContact(contact, LABELS.linkedin, personal.linkedin, personal.linkedin
+          ? (personal.linkedin.startsWith("http") ? personal.linkedin : `https://${personal.linkedin}`)
+          : null);
+        if (personal.nationality) {
+          addContact(contact, LABELS.nationality, personal.nationality);
+        } else if (personal.drivers_license) {
+          addContact(contact, LABELS.driversLicense, personal.drivers_license);
+        }
+
+        const photo = document.getElementById("photo");
+        if (personal.photo) {
+          photo.src = personal.photo;
+        } else {
+          photo.hidden = true;
+        }
+
+        renderExperience(data.experience);
+        renderEducation(data.education);
+
+        renderGridItems("interests", data.interests);
+        renderGridItems("software", data.software);
+
+        renderSimpleItems("certificates", data.certificates);
+        renderGridItems("languages", data.languages);
+
+        if (!data.interests || !data.interests.length) {
+          document.getElementById("interests-section").hidden = true;
+        }
+        if (!data.software || !data.software.length) {
+          document.getElementById("software-section").hidden = true;
+        }
+        if (!data.certificates || !data.certificates.length) {
+          document.getElementById("certificates-section").hidden = true;
+        }
+        if (!data.languages || !data.languages.length) {
+          document.getElementById("languages-section").hidden = true;
+        }
+      } catch (error) {
+        document.getElementById("cv").innerHTML = `<p class="load-error">${LABELS.loadError}</p>`;
+        console.error(error);
+      }
+    }
+
+    loadCV();
+  </script>
+</body>
+</html>
