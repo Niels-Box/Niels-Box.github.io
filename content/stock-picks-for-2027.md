@@ -59,7 +59,7 @@ Of course, the model could not have known that Moderna would advance its persona
 
 One year of results is ofcourse not enough to draw conclusions about the model's performance. To get a better picture, I also made stock selections for 2024 and 2025 using the same methodology. Figure 1 shows the cumulative performance of the equal-weighted portfolios across the four volatility categories, alongside the S&P 500.
 
-> Figure 1 still needs to be added here.
+<img width="747" height="357" alt="image" src="https://github.com/user-attachments/assets/a5973c8e-068c-4cf4-b3ba-0bf56fd0f2ee" />
 
 *Figure 1: Cumulative returns of equal-weighted portfolios grouped by historical stock volatility for the 2024, 2025 and 2026 recommendations, compared with the S&P 500.*
 
@@ -97,13 +97,13 @@ Overall, the results show that the highest-volatility stocks offer plenty of ups
 
 Now that we have looked at the stock picks and their historical performance, it is interesting to see which variables actually drive the model's predictions. A Random Forest can be somewhat of a black box. It combines hundreds of decision trees, making it difficult to pinpoint exactly why a particular stock receives a certain prediction. However, we can look at the importance assigned to each variable to get a better undaerstanding of what the model considers relevant. Figure 2 shows the 15 most important variables used in the forecasts for 2027. The importance scores are normalized, meaning that the combined importance of all variables adds up to 100%.
 
-> Figure 2 still needs to be added here.
+<img width="552" height="425" alt="image" src="https://github.com/user-attachments/assets/f01a5c5f-6866-40fe-aa45-5f6563814fa8" />
 
 *Figure 2: Importance and correlation coefficient with the predicted return of the 15 most influential variables and their correlation coefficient with the predicted returns in the Random Forest model used to predict stock returns for 2027.*
 
 Macroeconomic and technical indicators dominate the list. This is not particularly surprising. Macroeconomic developments influence the overall market environment, while technical indicators capture how stocks have been behaving. Historical volatility is one of the most influential variables, which is consistent with the model's tendency to assign higher expected returns to more volatile stocks. Price momentum also plays an important role. Stocks with higher 12-month momentum have higher expected returns, although stocks further away from their 52-week highs also tend to receive higher expected returns. But also fundamental variables contribute to the predictions, particularly those related to valuation and profitability. EBIT Margin, Free Cash Flow Yield, Dividend Yield, and the Price-to-Earnings ratio are among the most influential metrics. The relationships between the fundamental variables and predicted returns are somewhat contrary to traditional value investing principles. Stocks with higher dividend yields, EBIT margin , and Free Cash Flow yields tend to receive lower expected returns. The P/E ratio, however, shows the opposite relationship: stocks with higher P/E ratios are generally assigned lower expected returns. To see whether these patterns are specific to the 2027 predictions, I also examined variable importance across all the forecasting periods.
 
-> Figure 3 still needs to be added here.
+<img width="777" height="235" alt="image" src="https://github.com/user-attachments/assets/cade723f-2858-4b10-9a3d-02f0911425ef" />
 
 *Figure 3: Importance of the 15 most influential variables and their correlation coefficient with the predicted returns across the Random Forest models used to predict stock returns for 2024, 2025 and 2026.*
 
