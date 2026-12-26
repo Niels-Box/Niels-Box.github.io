@@ -61,7 +61,6 @@ async function connect() {
   posts = JSON.parse(await read('content/articles.json'));
   site = JSON.parse(await read('content/site.json'));
   $('name').value = site.name; $('tagline').value = site.tagline;
-  $('cv').value = await read('content/cv.md');
   editing = null; fillPicker(); await load('');
   $('editor').hidden = false;
   say('Connected.');
@@ -96,18 +95,14 @@ async function remove() {
   });
   editing = null; fillPicker(); await load(''); say('Deleted.');
 }
-async function saveCv() {
-  const photo = $('photo').files[0], pdf = $('pdf').files[0];
-  await commit('Update CV and profile', async head => {
+async function saveProfile() {
+  await commit('Update site profile', async head => {
     const next = JSON.parse(await read('content/site.json', head));
     next.name = $('name').value.trim(); next.tagline = $('tagline').value.trim();
-    const changes = [];
-    if (photo) { next.photo = newName('content/images', photo); changes.push({ path: next.photo, file: photo }); }
-    if (pdf) { next.cvPdf = newName('content/files', pdf); changes.push({ path: next.cvPdf, file: pdf }); }
     site = next;
-    return [...changes, { path: 'content/cv.md', text: $('cv').value }, { path: 'content/site.json', text: json(next) }];
+    return [{ path: 'content/site.json', text: json(next) }];
   });
-  $('photo').value = ''; $('pdf').value = ''; say(live);
+  say(live);
 }
 function preview() {
   let html = marked.parse($('body').value);
@@ -126,7 +121,7 @@ $('forget').onclick = () => { localStorage.removeItem('gh-token'); sessionStorag
 $('pick').onchange = run(() => load($('pick').value));
 $('save').onclick = run(save);
 $('remove').onclick = run(remove);
-$('savecv').onclick = run(saveCv);
+$('saveprofile').onclick = run(saveProfile);
 $('show').onclick = run(preview);
 $('inline').onchange = () => {
   const file = $('inline').files[0]; if (!file) return;

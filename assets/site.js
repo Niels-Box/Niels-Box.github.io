@@ -63,15 +63,5 @@ async function start() {
       main.replaceChildren(read);
     }
   }
-
-  if (page === 'cv') {
-    document.title = 'CV | ' + site.name;
-    const head = el('div', { className: 'cv-head' });
-    if (site.photo) head.append(el('img', { src: site.photo, alt: site.name }));
-    const who = el('div', {}, el('h1', {}, site.name));
-    if (site.cvPdf) who.append(el('a', { className: 'btn', href: site.cvPdf, download: '' }, 'Download CV (PDF)'));
-    head.append(who);
-    main.replaceChildren(el('article', { className: 'prose' }, head, markdown(await get('content/cv.md', 'text'))));
-  }
 }
 start().catch(e => { $('#content').textContent = 'Could not load this page: ' + e.message; });

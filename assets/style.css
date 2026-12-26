@@ -32,9 +32,7 @@ th,td{border-bottom:1px solid var(--line);padding:9px 12px;text-align:left}
 th{background:var(--ink);color:#fff;font-weight:600}
 blockquote{margin:24px 0;padding:24px;border:1px dashed var(--muted);color:var(--muted);text-align:center}
 blockquote p{margin:0}
-.cv-head{display:flex;gap:28px;align-items:center;flex-wrap:wrap}
-.cv-head img{width:160px;height:190px;object-fit:cover}
-.btn,button{display:inline-block;background:var(--accent);color:#fff;border:2px solid var(--accent);padding:10px 20px;font:600 14px inherit;font-family:inherit;text-decoration:none;cursor:pointer}
+button{display:inline-block;background:var(--accent);color:#fff;border:2px solid var(--accent);padding:10px 20px;font:600 14px inherit;font-family:inherit;text-decoration:none;cursor:pointer}
 button.alt{background:transparent;color:var(--ink);border-color:var(--ink)}
 button:disabled{opacity:.5;cursor:wait}
 footer{border-top:1px solid var(--line);padding:24px 0;font-size:13px;color:var(--muted)}
@@ -49,7 +47,7 @@ textarea{min-height:300px;font:14px/1.6 ui-monospace,Menlo,Consolas,monospace}
 #status:empty{display:none}
 @media(max-width:600px){article h1{font-size:29px}nav a{padding:10px 16px}}
 
-/* Look for the article pages. The CV keeps the calm style above. */
+/* Article pages use the same palette and styling. */
 body:is([data-page=home],[data-page=article],[data-page=library]){--ink:#1c2b33;--muted:#55636b;--line:#e0d3bd;--paper:#f4ead9;--accent:#0f52ba}
 body:is([data-page=home],[data-page=article],[data-page=library]) :is(header,footer){background:#98e2c2;color:#10301b;border:0}
 body:is([data-page=home],[data-page=article],[data-page=library]) :is(.brand,nav a,footer a){color:#10301b}
@@ -67,7 +65,7 @@ body[data-page=article] th{background:#0f52ba}
 .pager a,.pager a:hover{color:var(--accent)!important;text-transform:none;letter-spacing:0;font-size:15px}
 
 /* Gentle rounding and plainer details */
-.card,.btn,button,input,textarea,select,fieldset,legend,blockquote,.scroll,.pager a,article img,.cv-head img,.tagline{border-radius:5px}
+.card,button,input,textarea,select,fieldset,legend,blockquote,.scroll,.pager a,article img,.tagline{border-radius:5px}
 nav a{border-radius:5px 5px 0 0;text-transform:none;letter-spacing:0;font-size:15px}
 .card{overflow:hidden}
 body:is([data-page=home],[data-page=article],[data-page=library]) .card{border-top-width:1px;background:#fffbf3}

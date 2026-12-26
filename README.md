@@ -1,6 +1,7 @@
 # Personal website
 
-- `index.html` home, `library.html` all articles, `cv.html` CV, `admin.html` editor
+- `index.html` home, `library.html` all articles, `article.html` individual articles, `admin.html` editor
+- The shared navigation links to LinkedIn in a new tab.
 - Content lives in `content/`
 
 ## Editor access
