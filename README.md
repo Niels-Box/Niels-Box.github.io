@@ -1,0 +1,9 @@
+# Personal website
+
+- `index.html` home, `library.html` all articles, `cv.html` CV, `admin.html` editor
+- Content lives in `content/`
+
+## Editor access
+On GitHub: Settings > Developer settings > Personal access tokens > Fine-grained tokens.
+Repository access: only this repository. Permissions: Contents, read and write.
+Never put the token in a file in this repository.

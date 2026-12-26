@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Editor</title>
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+<header><div class="wrap"><a class="brand" href="index.html">Editor</a>
+<nav><a href="index.html">View site</a></nav></div></header>
+<main><div class="wrap prose">
+<fieldset><legend>Sign in</legend>
+  <label for="token">GitHub access token</label><input id="token" type="password" autocomplete="off">
+  <label><input type="checkbox" id="remember"> Remember on this device (only on your own computer)</label>
+  <div class="row"><button id="connect">Connect</button><button class="alt" id="forget">Forget token</button></div>
+</fieldset>
+<div id="editor" hidden>
+<fieldset><legend>Article</legend>
+  <label for="pick">Edit an existing article, or start a new one</label><select id="pick"></select>
+  <label for="title">Title</label><input id="title">
+  <label for="date">Date</label><input id="date" type="date">
+  <label for="summary">Short summary (shown on the front page)</label><input id="summary">
+  <label for="cover">Cover picture</label><input id="cover" type="file" accept="image/*">
+  <label for="body">Text</label><textarea id="body" placeholder="Paste or type your article. Start a heading with ## "></textarea>
+  <label for="inline">Add a picture inside the text (placed at your cursor)</label><input id="inline" type="file" accept="image/*">
+  <div class="row"><button id="save">Publish article</button><button class="alt" id="show">Preview</button><button class="alt" id="remove">Delete article</button></div>
+  <article id="preview"></article>
+</fieldset>
+<fieldset><legend>CV and profile</legend>
+  <label for="name">Name</label><input id="name">
+  <label for="tagline">Line above your articles</label><input id="tagline">
+  <label for="cv">CV text</label><textarea id="cv"></textarea>
+  <label for="photo">Photo</label><input id="photo" type="file" accept="image/*">
+  <label for="pdf">CV as PDF (public: leave out your address and phone number)</label><input id="pdf" type="file" accept="application/pdf">
+  <div class="row"><button id="savecv">Publish CV and profile</button></div>
+</fieldset>
+</div>
+<p id="status" role="status"></p>
+</div></main>
+<script src="assets/marked.min.js"></script>
+<script src="assets/admin.js"></script>
+</body>
+</html>
