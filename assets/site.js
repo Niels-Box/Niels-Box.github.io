@@ -33,7 +33,7 @@ async function start() {
     if (page === 'home') {
       document.title = site.name;
       const parts = [el('p', { className: 'tagline' }, site.tagline),
-        el('div', { className: 'list latest' }, ...posts.slice(1, 4).map(p => card(p, false)))];
+        el('div', { className: 'list latest' }, ...posts.slice(0, 3).map(p => card(p, false)))];
       if (posts.length) {
         const read = await full(posts[0]);
         read.classList.add('longread');
