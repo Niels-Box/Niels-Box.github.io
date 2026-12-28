@@ -1,5 +1,3 @@
-# **Christian Dior Tender Offer: A Put Option on LVMH?**
-
 ## **The tender offer**
 
 The Arnault family recently announced a tender offer for the remaining 2.44% of Christian Dior shares they do not already own. Christian Dior's main asset has historically been its stake in LVMH. Holding companies often trade at a discount to their net asset value (NAV), making Dior an interesting way to gain exposure to LVMH at a discount. Before the tender offer, this discount was approximately 22–25%. The offer, however, values the shares at 95% of adjusted NAV. As a result, the announcement of the tender offer on 23 September triggered an increase in the share price. It is also the reason why Christian Dior's year-to-date price performance (-29.84%) has been better than LVMH's (-41.5%).
